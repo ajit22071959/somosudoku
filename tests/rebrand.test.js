@@ -34,7 +34,7 @@ it("rebrand also updates the home link on a page in a subfolder", () => {
 });
 
 it("each page has a header tab for every game, with its own tab marked current", () => {
-  const pages = { sudoku: "index.html", words: "words/index.html", type: "type/index.html" };
+  const pages = { sudoku: "index.html", words: "words/index.html", type: "type/index.html", match: "match/index.html" };
   for (const game of cfg.games) {
     const file = pages[game.id];
     assert.ok(file, "no page for " + game.id);

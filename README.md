@@ -4,11 +4,12 @@ A calm sudoku for the browser: a daily puzzle in Easy, Medium and Hard that is t
 
 Live site: https://ajit22071959.github.io/somosudoku/
 
-The site has two games, linked by tabs in the header:
+The site has four games, linked by tabs in the header:
 
 - **Sudoku** at `/` (below).
 - **Letterfield** at `/words/`, a crossword-style word-building game for two (see [Letterfield](#letterfield)).
 - **Keystream** at `/type/`, a typing speed test with daily passages, saved bests and an accuracy heatmap (see [Keystream](#keystream)).
+- **Twinleaf** at `/match/`, a card-matching memory game with a daily layout and best times (see [Twinleaf](#twinleaf)).
 
 ## What it does
 
@@ -52,6 +53,16 @@ A calm typing test in the same dark green look.
 - **Accuracy heatmap.** A QWERTY keyboard coloured by each key's error rate, for the **last run** or **all time**, with a legend (no misses, under 5%, 5–10%, 10–20%, 20%+; keys with fewer than 3 attempts stay grey) and a note of the most-missed keys. A capital typed without Shift counts as a miss on that letter's key; `?` is the `/` key.
 - **Passages** are original text written for the site (`games/type/passages.js`), only letters, spaces and `, . ' ?`. The list is append-only, because the daily passage is picked by position and a test pins it.
 
+## Twinleaf
+
+A calm card-matching game in the same dark green look. The name is original, in the same style as Letterfield and Keystream.
+
+- **Daily and Practice.** *Daily* gives everyone the same layout on a given local date, one per size (seeded from `YYYY-MM-DD` and the size). *Practice* shuffles a fresh board. Sizes are Easy (4×3, 6 pairs), Medium (4×4, 8 pairs) and Hard (6×4, 12 pairs).
+- **Playing.** Flip two cards. A match stays up; a miss flips back after a short pause. The clock starts on the first flip, and each pair you try counts as one move. A 3-D flip is used unless the browser asks for reduced motion, in which case the faces fade instead. Arrow keys move a focus ring; Enter or Space turns the focused card.
+- **Faces** are original marks drawn as inline SVG in the page's colours (leaf, moon, sun, drop, and so on). There is no copyrighted artwork.
+- **Win.** The result shows your time and moves. *Play again* restarts the same daily layout (or the same practice seed); *New layout* is for Practice.
+- **Saved scores** (`somo.match.store` in `localStorage`). Best time per mode and size (a tied time is broken by fewer moves); the first finished Daily attempt per date and size is *the* daily score, and later attempts on that layout are labelled **Retry** and count as practice; recent games are capped at 40 like Keystream, and so are the saved daily results.
+
 ## Layout
 
 ```
@@ -73,6 +84,10 @@ games/type/typelogic.js  Keystream pure logic: daily seed, typing run, WPM and a
 games/type/passages.js   the bundled passages
 games/type/game.js       the Keystream UI
 games/type/type.css      Keystream styles
+match/index.html         Twinleaf page
+games/match/matchlogic.js Twinleaf pure logic: daily seed, deal, flips, scoring, saved times
+games/match/game.js      the Twinleaf UI
+games/match/match.css    Twinleaf styles
 scripts/rebrand.js       copies site.config.js into every page and this README
 tests/                   Node tests
 ```
@@ -87,7 +102,7 @@ Edit `name`, `tagline` and `description` in `site.config.js`, then run:
 npm run rebrand
 ```
 
-The script updates the page title, meta description and header of all three pages, and the heading of this README. A test fails if `index.html` is out of step with the config.
+The script updates the page title, meta description and header of all four pages, and the heading of this README. A test fails if a page is out of step with the config.
 
 ## Running tests
 
@@ -97,7 +112,7 @@ Node.js 18 or newer. No packages to install.
 npm test
 ```
 
-The Keystream tests cover the pinned daily passage, WPM and accuracy maths, heatmap aggregation, best/daily/retry rules and the 40-entry storage caps. The Letterfield tests cover the bag and swaps, the premium layout, the dictionary and skip list, move checking and scoring (cross words, premiums, blanks, the 50 bonus), the move generator (scores match the checker for every move, blanks, speed with two blanks), the three computer levels, and turns and end-of-game scoring over full computer games. The sudoku tests cover seeding and the daily puzzle (stable per date and difficulty, pinned for one date), the solver (unique, multiple and impossible grids), the generator (unique solution, clue ranges, grading, symmetry, speed), conflict detection, hints, time formatting, stats, and the rebrand script.
+The Twinleaf tests cover the pinned daily layouts, valid pair deals, match and mismatch logic, best/daily/retry rules and the 40-entry storage caps. The Keystream tests cover the pinned daily passage, WPM and accuracy maths, heatmap aggregation, best/daily/retry rules and the 40-entry storage caps. The Letterfield tests cover the bag and swaps, the premium layout, the dictionary and skip list, move checking and scoring (cross words, premiums, blanks, the 50 bonus), the move generator (scores match the checker for every move, blanks, speed with two blanks), the three computer levels, and turns and end-of-game scoring over full computer games. The sudoku tests cover seeding and the daily puzzle (stable per date and difficulty, pinned for one date), the solver (unique, multiple and impossible grids), the generator (unique solution, clue ranges, grading, symmetry, speed), conflict detection, hints, time formatting, stats, and the rebrand script.
 
 ## Local preview
 
@@ -105,4 +120,4 @@ The Keystream tests cover the pinned daily passage, WPM and accuracy maths, heat
 python3 -m http.server 5070
 ```
 
-Then open http://127.0.0.1:5070/ (sudoku), http://127.0.0.1:5070/words/ (Letterfield) or http://127.0.0.1:5070/type/ (Keystream). Letterfield needs a server rather than `file://`, because it fetches the word list.
+Then open http://127.0.0.1:5070/ (sudoku), http://127.0.0.1:5070/words/ (Letterfield), http://127.0.0.1:5070/type/ (Keystream) or http://127.0.0.1:5070/match/ (Twinleaf). Letterfield needs a server rather than `file://`, because it fetches the word list.

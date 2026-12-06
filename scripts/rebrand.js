@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Copy the name, tagline and description from site.config.js into index.html
- * words/index.html and type/index.html (title, meta description, header) and the README heading.
+ * words/index.html, type/index.html and match/index.html (title, meta description, header) and the README heading.
  * Usage: edit site.config.js, then `npm run rebrand`.
  */
 "use strict";
@@ -11,7 +11,7 @@ const root = path.join(__dirname, "..");
 const cfg = require(path.join(root, "site.config.js"));
 
 // Every page with the site header.
-const PAGES = ["index.html", "words/index.html", "type/index.html"];
+const PAGES = ["index.html", "words/index.html", "type/index.html", "match/index.html"];
 
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

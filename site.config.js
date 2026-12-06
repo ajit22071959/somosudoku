@@ -19,6 +19,7 @@
       { id: "sudoku", title: "Sudoku", path: "./" },
       { id: "words", title: "Letterfield", path: "words/" },
       { id: "type", title: "Keystream", path: "type/" },
+      { id: "match", title: "Twinleaf", path: "match/" },
     ],
   };
 });

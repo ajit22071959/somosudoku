@@ -1,0 +1,141 @@
+/* Twinleaf styles. Uses the shared variables from shared/base.css. */
+.tl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.tl .picker { padding: 16px 18px; }
+.tl .picker-row { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+.tl .picker-row .secondary { margin-left: auto; min-height: 44px; }
+.tl .puzzle-meta { margin: 10px 2px 0; font-size: 13px; color: var(--muted); }
+.tl .puzzle-meta strong { color: var(--ink); font-weight: 650; }
+.tl .puzzle-meta .done { color: var(--accent); }
+
+.tl-live { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.stat-card {
+  display: grid; gap: 2px; justify-items: center;
+  background: #16211b; border: 1px solid #33473a; border-radius: 16px; padding: 10px 8px;
+}
+.stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); font-weight: 600; }
+.stat-val { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.5px; line-height: 1.15; }
+
+.tl-board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 4px;
+}
+.tl-board[data-size="hard"] { max-width: 780px; gap: 8px; }
+
+.card {
+  position: relative;
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  background: none;
+  border-radius: 14px;
+  perspective: 700px;
+  -webkit-tap-highlight-color: transparent;
+}
+.card-inner {
+  display: block;
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .48s cubic-bezier(.2, .7, .2, 1);
+  border-radius: 14px;
+}
+.card.is-up .card-inner,
+.card.is-matched .card-inner { transform: rotateY(180deg); }
+.card-face {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: inset 0 1px 0 #ffffff10, 0 6px 16px #00000028;
+}
+.card-back {
+  background:
+    radial-gradient(circle at 30% 25%, #3a5640 0, transparent 45%),
+    linear-gradient(160deg, #2a3d30, #1a261e 70%);
+  border: 1px solid #4a6350;
+}
+.card-back svg { width: 42%; height: 42%; opacity: .55; }
+.card-front {
+  background: radial-gradient(circle at 35% 30%, #dcecd4, #6f9a6c 55%, #2f4d38 100%);
+  border: 1px solid #8fb88a;
+  transform: rotateY(180deg);
+  color: #102018;
+}
+.card-front svg { width: 62%; height: 62%; }
+.card.is-matched .card-front {
+  background: radial-gradient(circle at 35% 30%, #e7f4df, #5d8a5c 58%, #243c2c 100%);
+  box-shadow: inset 0 1px 0 #ffffff20, 0 0 0 2px #b0d6af55, 0 6px 16px #00000028;
+}
+.card.is-mismatch .card-front {
+  box-shadow: inset 0 1px 0 #ffffff10, 0 0 0 2px #e8bc7b99, 0 6px 16px #00000028;
+}
+.card:focus-visible { outline: none; }
+.card:focus-visible .card-inner {
+  box-shadow: 0 0 0 3px #101715, 0 0 0 6px var(--warm);
+}
+
+/* Reduced motion: fade the face instead of flipping. */
+@media (prefers-reduced-motion: reduce) {
+  .card-inner { transition: none; transform: none !important; }
+  .card-face { transition: opacity .2s ease; }
+  .card-front { transform: none; opacity: 0; }
+  .card-back { opacity: 1; }
+  .card.is-up .card-front,
+  .card.is-matched .card-front { opacity: 1; }
+  .card.is-up .card-back,
+  .card.is-matched .card-back { opacity: 0; }
+}
+
+.tl-hint { margin: 4px 2px 0; font-size: 13px; color: var(--muted); text-align: center; }
+kbd {
+  font: inherit; font-size: 11px; padding: 1px 6px; margin: 0 2px;
+  border: 1px solid #58705d; border-radius: 6px; color: var(--muted); background: #131d17;
+}
+
+.tl-result[hidden] { display: none; }
+.tl-result h2 { font-size: 24px; margin: 0 0 12px; }
+.result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.result-grid > div { display: grid; gap: 2px; background: #131d17; border: 1px solid #2f4234; border-radius: 14px; padding: 10px 12px; }
+.result-grid strong { font-size: 26px; font-variant-numeric: tabular-nums; letter-spacing: -.5px; line-height: 1.2; }
+.result-note { margin: 12px 2px 0; font-size: 13px; color: var(--muted); min-height: 1.4em; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.result-actions button { min-height: 48px; flex: 1 1 auto; }
+
+.tl-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.best-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.best-table th, .best-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #2a3a2f; vertical-align: top; }
+.best-table thead th { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); font-weight: 600; }
+.best-table tbody th { color: var(--muted); font-weight: 600; }
+.best-table td strong { font-size: 18px; }
+.best-table td small { display: block; font-size: 11px; color: var(--muted); }
+.best-table .none { color: var(--muted); }
+.tl .stats-note { margin: 10px 2px 0; font-size: 12px; color: var(--muted); }
+.hist { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.hist li { padding: 7px 2px; border-bottom: 1px solid #2a3a2f; color: var(--muted); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.hist li:last-child { border-bottom: 0; }
+.hist strong { color: var(--ink); font-size: 15px; }
+.hist .when { margin-left: auto; font-size: 12px; }
+.tag { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; border-radius: 6px; padding: 1px 6px; border: 1px solid #526e58; color: var(--accent); }
+.tag.retry { color: var(--warm); border-color: #7a6440; }
+.tag.practice { color: var(--muted); border-color: #3b5040; }
+
+@media (max-width: 800px) {
+  .tl-cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .tl { gap: 12px; }
+  .tl .picker { padding: 12px; border-radius: 18px; }
+  .tl .picker-row .seg { flex: 1 1 100%; }
+  .tl .picker-row .secondary { margin-left: 0; width: 100%; }
+  .tl-live { gap: 8px; }
+  .stat-val { font-size: 24px; }
+  .tl-board { gap: 6px; padding: 2px 0; }
+  .tl-board[data-size="hard"] { gap: 5px; }
+  .card { border-radius: 10px; }
+  .card-inner, .card-face { border-radius: 10px; }
+}

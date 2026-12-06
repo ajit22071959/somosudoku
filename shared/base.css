@@ -169,7 +169,7 @@ footer.site { text-align: center; font-size: 11px; color: #a2b09b; margin: 24px 
   .brandmark { width: 52px; height: 52px; border-radius: 12px; }
   .brand small { display: none; }
   .game-tabs { order: 3; flex: 1 1 100%; }
-  .game-tabs a { flex: 1 1 0; }
+  .game-tabs a { flex: 1 1 0; padding: 8px 6px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
