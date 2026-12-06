@@ -8,6 +8,7 @@ The site has two games, linked by tabs in the header:
 
 - **Sudoku** at `/` (below).
 - **Letterfield** at `/words/`, a crossword-style word-building game for two (see [Letterfield](#letterfield)).
+- **Keystream** at `/type/`, a typing speed test with daily passages, saved bests and an accuracy heatmap (see [Keystream](#keystream)).
 
 ## What it does
 
@@ -40,6 +41,17 @@ A turn-based word game on a 15 × 15 board, for two people sharing one device or
 
 `games/words/enable.txt` is the **ENABLE** word list (Enhanced North American Benchmark Lexicon, by Alan Beale and M. Cooper), which is in the public domain. It was taken from https://github.com/dolph/dictionary (`enable1.txt`) and trimmed to the 168,551 words of 2–15 letters. About 1.6 MB, 440 KB gzipped as GitHub Pages serves it. The worker loads it once and the browser caches it.
 
+## Keystream
+
+A calm typing test in the same dark green look.
+
+- **Daily and Practice.** *Daily* gives everyone the same passage on a given local date (seeded from `YYYY-MM-DD`); *Practice* draws a random one. Choose 15, 30 or 60 seconds. The three daily lengths share the same opening text.
+- **Typing.** The clock starts with your first key. Characters turn light green when right and red when wrong, with a caret that follows you, and Backspace works. **Tab** or **Esc** restarts (the same passage); *New passage* picks another in Practice. A hidden input takes the keys, so phone keyboards work. Pasting is ignored.
+- **Numbers.** Live time, net WPM and accuracy. *Net WPM* counts only correct characters still in the box, 5 characters to a word, over the time elapsed. *Accuracy* is the share of keystrokes that matched, so a mistake you backspaced still counts against you.
+- **Saved scores** (`somo.type.store` in `localStorage`). Best net WPM per mode and length; the first finished Daily attempt per date and length is *the* daily score, and later attempts on that passage are labelled **Retry** and count as practice; recent runs are capped at 40 like the sudoku saves, and so are the saved daily results.
+- **Accuracy heatmap.** A QWERTY keyboard coloured by each key's error rate, for the **last run** or **all time**, with a legend (no misses, under 5%, 5–10%, 10–20%, 20%+; keys with fewer than 3 attempts stay grey) and a note of the most-missed keys. A capital typed without Shift counts as a miss on that letter's key; `?` is the `/` key.
+- **Passages** are original text written for the site (`games/type/passages.js`), only letters, spaces and `, . ' ?`. The list is append-only, because the daily passage is picked by position and a test pins it.
+
 ## Layout
 
 ```
@@ -56,7 +68,12 @@ games/words/game.js      the Letterfield UI
 games/words/words.css    Letterfield styles
 games/words/enable.txt   ENABLE word list (public domain)
 games/words/ai-skip.txt  words the computer won't play
-scripts/rebrand.js       copies site.config.js into both pages and this README
+type/index.html          Keystream page
+games/type/typelogic.js  Keystream pure logic: daily seed, typing run, WPM and accuracy, heatmap aggregation, saved scores
+games/type/passages.js   the bundled passages
+games/type/game.js       the Keystream UI
+games/type/type.css      Keystream styles
+scripts/rebrand.js       copies site.config.js into every page and this README
 tests/                   Node tests
 ```
 
@@ -70,7 +87,7 @@ Edit `name`, `tagline` and `description` in `site.config.js`, then run:
 npm run rebrand
 ```
 
-The script updates the page title, meta description and header of both pages, and the heading of this README. A test fails if `index.html` is out of step with the config.
+The script updates the page title, meta description and header of all three pages, and the heading of this README. A test fails if `index.html` is out of step with the config.
 
 ## Running tests
 
@@ -80,7 +97,7 @@ Node.js 18 or newer. No packages to install.
 npm test
 ```
 
-The Letterfield tests cover the bag and swaps, the premium layout, the dictionary and skip list, move checking and scoring (cross words, premiums, blanks, the 50 bonus), the move generator (scores match the checker for every move, blanks, speed with two blanks), the three computer levels, and turns and end-of-game scoring over full computer games. The sudoku tests cover seeding and the daily puzzle (stable per date and difficulty, pinned for one date), the solver (unique, multiple and impossible grids), the generator (unique solution, clue ranges, grading, symmetry, speed), conflict detection, hints, time formatting, stats, and the rebrand script.
+The Keystream tests cover the pinned daily passage, WPM and accuracy maths, heatmap aggregation, best/daily/retry rules and the 40-entry storage caps. The Letterfield tests cover the bag and swaps, the premium layout, the dictionary and skip list, move checking and scoring (cross words, premiums, blanks, the 50 bonus), the move generator (scores match the checker for every move, blanks, speed with two blanks), the three computer levels, and turns and end-of-game scoring over full computer games. The sudoku tests cover seeding and the daily puzzle (stable per date and difficulty, pinned for one date), the solver (unique, multiple and impossible grids), the generator (unique solution, clue ranges, grading, symmetry, speed), conflict detection, hints, time formatting, stats, and the rebrand script.
 
 ## Local preview
 
@@ -88,4 +105,4 @@ The Letterfield tests cover the bag and swaps, the premium layout, the dictionar
 python3 -m http.server 5070
 ```
 
-Then open http://127.0.0.1:5070/ (sudoku) or http://127.0.0.1:5070/words/ (Letterfield). Letterfield needs a server rather than `file://`, because it fetches the word list.
+Then open http://127.0.0.1:5070/ (sudoku), http://127.0.0.1:5070/words/ (Letterfield) or http://127.0.0.1:5070/type/ (Keystream). Letterfield needs a server rather than `file://`, because it fetches the word list.

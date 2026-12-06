@@ -18,6 +18,7 @@
     games: [
       { id: "sudoku", title: "Sudoku", path: "./" },
       { id: "words", title: "Letterfield", path: "words/" },
+      { id: "type", title: "Keystream", path: "type/" },
     ],
   };
 });
